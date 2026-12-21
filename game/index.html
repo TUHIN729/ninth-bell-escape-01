@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ninth Bell — an escape room</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main id="stage" aria-label="The Ninth Bell escape room game">
+  <canvas id="room" width="1280" height="720"></canvas>
+
+  <header id="hud">
+    <div class="brand"><span class="bell-mark" aria-hidden="true">◉</span>
+      <div><h1>THE NINTH BELL</h1><p id="room-name">Keeper's Room · the tide is coming in</p></div>
+    </div>
+    <div id="objective" role="status"><span>OBJECTIVE</span><strong id="objective-text">Search the room. The meridian door has three locks.</strong></div>
+    <div class="meters">
+      <div class="meter"><span>FLOOD IN</span><strong id="timer">12:00</strong></div>
+      <div class="meter"><span>SCORE</span><strong id="score">5000</strong></div>
+      <div class="meter locks"><span>DOOR LOCKS</span><strong id="lock-pips" aria-label="zero of three locks open">● ● ●</strong></div>
+    </div>
+    <nav class="hud-buttons" aria-label="Game tools">
+      <button id="journal-btn" type="button">Journal <kbd>J</kbd></button>
+      <button id="hint-btn" type="button">Hint</button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+      <button id="pause-btn" type="button">Pause</button>
+    </nav>
+  </header>
+
+  <div id="tooltip" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <section id="inventory-bar" aria-label="Inventory">
+    <div class="inv-label"><span>INVENTORY</span><small id="selected-label">click a thing in the room</small></div>
+    <div id="inventory"></div>
+    <div class="room-nav">
+      <button id="nav-main" type="button" class="active">Keeper's Room</button>
+      <button id="nav-alcove" type="button">Chart Alcove →</button>
+    </div>
+  </section>
+
+  <div id="modal-backdrop" hidden>
+    <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" type="button" aria-label="Close">×</button>
+      <p id="modal-kicker">EXAMINE</p>
+      <h2 id="modal-title"></h2>
+      <div id="modal-body"></div>
+    </section>
+  </div>
+
+  <div id="title-screen">
+    <div class="title-card">
+      <p class="title-kicker">A TIDAL OBSERVATORY · ONE KEEPER · THREE LOCKS</p>
+      <h2>The Ninth<br><em>Bell</em></h2>
+      <p class="title-story">The storm has sealed the meridian door and the sea is
+      climbing the stairs. Search two rooms, chain the clues the keeper left in
+      plain sight, and open all three locks before the flood reaches the clock.</p>
+      <ul class="title-rules">
+        <li><b>Click</b> objects to examine · <b>select an item</b>, then click where it belongs</li>
+        <li>Every clue is written into your <b>journal</b> — nothing needs guessing</li>
+        <li>A <b>hint</b> unlocks only once the room has truly stalled</li>
+      </ul>
+      <button id="start-btn" type="button">Begin — 12 minutes to the flood</button>
+      <p class="title-foot">Keyboard: ←/→ change room · 1–6 select item · J journal · H hint · Esc close</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
