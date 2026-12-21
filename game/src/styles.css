@@ -1,0 +1,115 @@
+/* The Ninth Bell — brass, teal plaster and floodwater. */
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07141a;color:#f3e9d2;
+  font-family:Georgia,'Iowan Old Style','Times New Roman',serif}
+body{display:grid;place-items:center;padding:10px}
+#stage{position:relative;width:min(1280px,100%);aspect-ratio:16/9;overflow:hidden;
+  border:1px solid #8a6a35;border-radius:14px;background:#0b222b;
+  box-shadow:0 24px 70px #000c,0 0 0 6px #102a33,0 0 90px #0e4a5522}
+#room{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer}
+button{font:inherit;color:inherit;background:linear-gradient(#274b52,#17333b);
+  border:1px solid #c9a45c88;border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover:not(:disabled){border-color:#e8c87e;color:#ffe9b0}
+button:disabled{opacity:.45;cursor:default}
+kbd{font:11px ui-monospace,monospace;border:1px solid #ffffff44;border-bottom-width:2px;
+  border-radius:4px;padding:0 4px}
+#hud{position:absolute;top:0;left:0;right:0;display:flex;gap:14px;align-items:flex-start;
+  padding:12px 16px;background:linear-gradient(#04141acc,#04141a88 72%,transparent);
+  pointer-events:none}
+#hud button{pointer-events:auto}
+.brand{display:flex;gap:10px;align-items:center;min-width:225px}
+.bell-mark{font-size:34px;color:#e8c87e;text-shadow:0 0 18px #e8c87e88}
+.brand h1{margin:0;font-size:21px;letter-spacing:.16em;color:#ffe9b0}
+.brand p{margin:2px 0 0;font-size:12.5px;font-style:italic;color:#bcd6d2}
+#objective{flex:1;background:#0a2530d9;border:1px solid #c9a45c66;border-left:4px solid #e8c87e;
+  border-radius:9px;padding:7px 13px;min-height:52px}
+#objective span,.meter span,.inv-label span{display:block;font:700 10px/1.2 ui-sans-serif,system-ui;
+  letter-spacing:.22em;color:#9fc6c0}
+#objective strong{font-size:16.5px;font-weight:600;color:#fff3d6}
+.meters{display:flex;gap:8px}
+.meter{background:#0a2530d9;border:1px solid #c9a45c55;border-radius:9px;padding:6px 11px;text-align:center}
+.meter strong{font:700 19px/1.25 ui-monospace,monospace;color:#ffe9b0}
+.meter.locks{min-width:96px}
+.meter.locks strong{letter-spacing:.18em;color:#e2705a;white-space:nowrap;font-size:16px}
+.meter.locks strong .open{color:#7fe0b2}
+.hud-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hud-buttons button{font-size:13px;padding:6px 9px;white-space:nowrap}
+#tooltip{position:absolute;z-index:5;pointer-events:none;background:#04141ae8;color:#ffe9b0;
+  border:1px solid #c9a45c;border-radius:7px;padding:5px 10px;font-size:14px;font-style:italic;
+  transform:translate(-50%,-150%);white-space:nowrap}
+#toast{position:absolute;left:50%;bottom:118px;transform:translateX(-50%) translateY(8px);z-index:6;
+  max-width:78%;background:#2a1c0ce8;border:1px solid #e8c87e;color:#fff3d6;border-radius:10px;
+  padding:10px 18px;font-size:16.5px;text-align:center;opacity:0;transition:.25s;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#inventory-bar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;
+  padding:10px 16px 12px;background:linear-gradient(transparent,#04141ad9 38%)}
+.inv-label{min-width:150px}
+.inv-label small{color:#bcd6d2;font-style:italic;font-size:12.5px}
+#inventory{display:flex;gap:9px;flex:1}
+.slot{width:74px;height:66px;display:grid;place-items:center;align-content:center;gap:1px;
+  background:#0d2b35e0;border:1px solid #c9a45c66;border-radius:11px;position:relative;padding:4px}
+.slot .glyph{font-size:27px;line-height:1;color:#ffe9b0;text-shadow:0 2px 8px #000}
+.slot .name{font:600 10.5px ui-sans-serif,system-ui;letter-spacing:.04em;color:#d8e8e2;text-align:center}
+.slot.empty{opacity:.38;border-style:dashed}
+.slot.selected{border-color:#ffe9b0;background:#3a2c12e8;box-shadow:0 0 0 2px #e8c87e66,0 0 22px #e8c87e55}
+.slot.fresh{animation:pop .45s ease}
+@keyframes pop{40%{transform:translateY(-7px) scale(1.08)}}
+.room-nav{display:flex;gap:7px}
+.room-nav button.active{background:linear-gradient(#8a6a35,#5f471f);color:#fff3d6;border-color:#ffe9b0}
+#modal-backdrop{position:absolute;inset:0;z-index:8;display:grid;place-items:center;
+  background:#020b10a6;backdrop-filter:blur(2px)}
+#modal-backdrop[hidden]{display:none}
+#modal{position:relative;width:min(560px,88%);max-height:86%;overflow:auto;padding:26px 32px 28px;
+  background:linear-gradient(160deg,#17333b,#0b222b 60%,#12262e);border:1px solid #c9a45c;
+  border-radius:16px;box-shadow:0 30px 80px #000, inset 0 0 60px #0006}
+#modal-kicker{margin:0;font:700 10.5px ui-sans-serif,system-ui;letter-spacing:.3em;color:#9fc6c0}
+#modal-title{margin:5px 0 12px;font-size:30px;color:#ffe9b0}
+#modal-body{font-size:16.5px;line-height:1.55;color:#e9f0e8}
+#modal-body .clue{background:#f3e9d2;color:#2a2113;border-radius:8px;padding:13px 17px;
+  font-style:italic;box-shadow:0 8px 24px #0008;transform:rotate(-.6deg)}
+#modal-body .clue b{letter-spacing:.06em}
+#modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;font-size:20px}
+.keypad{display:grid;grid-template-columns:repeat(3,74px);gap:10px;justify-content:center;margin:16px 0 6px}
+.keypad button{height:58px;font:700 24px ui-monospace,monospace;border-radius:12px;
+  background:linear-gradient(#3d5a5e,#1d383f);box-shadow:0 5px 0 #0a1d22}
+.keypad button:active{transform:translateY(4px);box-shadow:0 1px 0 #0a1d22}
+.code-display{text-align:center;font:700 38px ui-monospace,monospace;letter-spacing:.42em;
+  color:#8ff5c8;background:#04120d;border:1px solid #2e7d5b;border-radius:10px;padding:8px 0 8px 14px;
+  text-shadow:0 0 14px #3fe08f}
+.dial-row{display:flex;gap:14px;justify-content:center;margin:16px 0}
+.dial{width:104px;text-align:center}
+.dial .face{height:104px;border-radius:50%;display:grid;place-items:center;font-size:44px;
+  background:radial-gradient(circle at 35% 30%,#f0d492,#a87f3d 58%,#5f471f);
+  color:#2a2113;border:3px solid #3a2c12;box-shadow:0 10px 24px #000a,inset 0 0 0 6px #0002}
+.dial small{display:block;margin:7px 0;font:700 11px ui-sans-serif,system-ui;letter-spacing:.18em;color:#9fc6c0}
+.dial button{width:44px;height:34px;font-size:18px}
+.symbol-row{display:flex;gap:12px;justify-content:center;margin:16px 0}
+.symbol-row button{width:82px;height:82px;border-radius:50%;font-size:38px;
+  background:radial-gradient(circle at 35% 30%,#f0d492,#a87f3d 60%,#5f471f);color:#2a2113}
+.sequence{text-align:center;font-size:30px;letter-spacing:.5em;min-height:42px;color:#ffe9b0}
+.modal-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.modal-actions button{padding:10px 20px;font-size:16px}
+.journal-entry{border-left:3px solid #c9a45c;padding:5px 0 5px 13px;margin:11px 0}
+.journal-entry b{color:#ffe9b0}
+.lock-list{display:grid;gap:10px;margin:14px 0}
+.lock-row{display:flex;align-items:center;gap:13px;background:#0a2530;border:1px solid #c9a45c55;
+  border-radius:11px;padding:10px 15px}
+.lock-row .glyph{font-size:28px}
+.lock-row.open{border-color:#3fe08f88;color:#bff5d8}
+.lock-row button{margin-left:auto}
+#title-screen{position:absolute;inset:0;z-index:9;display:grid;place-items:center;
+  background:radial-gradient(ellipse at 72% 30%,#1d4a5566,transparent 55%),linear-gradient(#04141a55,#020b10cc)}
+#title-screen[hidden]{display:none}
+.title-card{width:min(640px,90%);text-align:center;padding:34px 44px 28px;border-radius:18px;
+  background:#081d26e6;border:1px solid #c9a45c;box-shadow:0 34px 90px #000}
+.title-kicker{font:700 11px ui-sans-serif,system-ui;letter-spacing:.3em;color:#9fc6c0;margin:0}
+.title-card h2{margin:8px 0 12px;font-size:74px;line-height:.98;color:#fff3d6;font-weight:600}
+.title-card h2 em{color:#e8c87e}
+.title-story{font-size:17.5px;line-height:1.55;color:#d8e8e2}
+.title-rules{text-align:left;margin:16px auto;max-width:520px;line-height:1.65;font-size:15.5px;color:#e9f0e8}
+#start-btn{font-size:19px;padding:13px 30px;border-radius:12px;color:#2a2113;
+  background:linear-gradient(#f0d492,#c9a45c);border-color:#ffe9b0;font-weight:700}
+.title-foot{color:#9fc6c0;font-size:13px;font-style:italic}
+.end-grade{font-size:64px;text-align:center;color:#ffe9b0;margin:4px 0}
+@media (max-width:900px){.brand{min-width:0}.brand p,#objective{display:none}
+  .title-card h2{font-size:48px}.slot{width:58px;height:56px}}
